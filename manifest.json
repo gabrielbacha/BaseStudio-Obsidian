@@ -1,0 +1,10 @@
+{
+  "id": "basestudio",
+  "name": "BaseStudio",
+  "author": "Gabriel Bacha",
+  "authorUrl": "https://mindfulapps.xyz/basestudio/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_manifest",
+  "minAppVersion": "1.11.5",
+  "isDesktopOnly": false,
+  "version": "1.0.0",
+  "description": "Edit Bases as a professional database with spreadsheet editing, relations, rollups, boards, timelines and a local database format."
+}
