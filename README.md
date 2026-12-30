@@ -9,7 +9,7 @@ View and edit databases and to-do lists in native Obsidian tabs. Use Table, Card
 BaseStudio is free to use with limits. **Payment is required for full access**: a one-time BaseStudio Pro license removes the limits in this plugin and in the BaseStudio desktop app.
 
 - **Free:** Bases with more than 30 records remain readable but cannot be edited; advanced views show only the first 10 records. These limits are checked against the app's code. See the [current Free and Pro limits](https://basestudio.dev/docs/reference/pro/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_pro).
-- **Pro:** no limits. Enter the license key in Obsidian's Settings → BaseStudio → BaseStudio Pro. One payment, no subscription, with a 14-day refund. See the [terms of sale](https://basestudio.dev/docs/reference/terms/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_terms).
+- **Pro:** no limits. Enter the license key in Obsidian's Settings → BaseStudio → Pro. One payment, no subscription, with a 14-day refund. See the [terms of sale](https://basestudio.dev/docs/reference/terms/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_terms).
 
 BaseStudio brings the desktop application's interface to native Obsidian tabs. A `.base` file selects Markdown records in your vault. A `.basestudio` database holds its tables, records, history, trash and attachments inside the database, with pending edits in adjacent `.bschanges` files. Light, System and Dark appearance settings are local to each vault and independent of Obsidian's theme.
 
@@ -55,7 +55,7 @@ The plugin writes and reads these files and stores outside your records:
 
 ## Source and licensing
 
-The source repository is private. The public repository contains the built distribution and user documentation. The Obsidian Community directory GitHub App is intended to receive read access to the private source for scanning and build verification; listing approval is pending.
+The source repository is private. The public repository contains the built distribution and user documentation. The Obsidian Community directory's GitHub App has read access to the private source for scanning and build verification.
 
 BaseStudio is proprietary software; its license is in [LICENSE](LICENSE). Third-party components retain their own licenses, including React, CodeMirror language packages, Radix UI, Floating UI, dnd-kit, TanStack Router, Motion, Lucide, markdown-it, YAML and Zod. Complete bundled dependency notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
