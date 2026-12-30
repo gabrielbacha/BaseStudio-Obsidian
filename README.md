@@ -1,38 +1,50 @@
 # BaseStudio
 
-Professional database editing for Obsidian Bases. Local-first, with its own database format.
+A database editor for Obsidian Bases. Your data stays in files in your vault.
 
-View and edit databases and to-do lists in native Obsidian tabs. Use Table, Cards, List, Outline, Board, Timeline, Calendar, Mind Map, Detail, Form, Chart and Compare for databases. To-do lists have List, Board, Table, Calendar and Timeline displays.
+BaseStudio opens Bases in Obsidian tabs, as databases or as to-do lists.
+
+- **Databases** have 12 views: Table, Cards, List, Outline, Board, Timeline, Calendar, Mind Map, Detail, Form, Chart and Compare.
+- **To-do lists** can show as a List, Board, Table, Calendar or Timeline.
 
 ## Free and Pro
 
-BaseStudio is free to use with limits. **Payment is required for full access**: a one-time BaseStudio Pro license removes the limits in this plugin and in the BaseStudio desktop app.
+You can use BaseStudio for free, with limits. **Payment is required for full access**: you pay once for BaseStudio Pro, and it removes the limits in this plugin and in the BaseStudio desktop app.
 
-- **Free:** Bases with more than 30 records remain readable but cannot be edited; advanced views show only the first 10 records. These limits are checked against the app's code. See the [current Free and Pro limits](https://basestudio.dev/docs/reference/pro/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_pro).
-- **Pro:** no limits. Enter the license key in Obsidian's Settings → BaseStudio → Pro. One payment, no subscription, with a 14-day refund. See the [terms of sale](https://basestudio.dev/docs/reference/terms/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_terms).
+- **Free:** you can edit Bases with up to 50 records. If a Base has more than 50 records, you can still read it and move records to Trash. Board, Timeline, Calendar, Chart, Compare, Form and Mind Map show only the first 20 records. See [what is free](https://basestudio.dev/docs/reference/pro/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_pro).
+- **Pro:** no limits. You can try it free for 14 days, without an account or a card. You pay once, there is no subscription, and there is a 14-day refund. Enter your license key in Obsidian's Settings → BaseStudio → Pro. See the [terms of sale](https://basestudio.dev/docs/reference/terms/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_terms).
 
-BaseStudio brings the desktop application's interface to native Obsidian tabs. A `.base` file selects Markdown records in your vault. A `.basestudio` database holds its tables, records, history, trash and attachments inside the database, with pending edits in adjacent `.bschanges` files. Light, System and Dark appearance settings are local to each vault and independent of Obsidian's theme.
+## Install
 
-## Requirements and installation
+You need Obsidian 1.11.5 or newer on Mac, Windows, Linux or Android, or on an iPhone or iPad with iOS or iPadOS 17.4 or newer. Phones have their own touch layout.
 
-- Obsidian 1.11.5 or newer on desktop (macOS, Windows, Linux) or mobile (iOS/iPadOS 17.4+ and Android). Phones use a dedicated touch layout.
-- The separate BaseStudio desktop app is optional for editing. The plugin opens `.base` and `.basestudio` files, creates databases and to-do lists, imports files and adds tables in the current vault on desktop and mobile. Use **Search commands** for creation, imports and new tables. The plugin has no controls yet to export a database, save a copy of it, or rename, duplicate or delete a table; use the desktop app for these. See the [plugin guide](https://basestudio.dev/docs/start/obsidian-plugin/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_obsidian_plugin) for available controls.
+Open Settings → Community plugins → Browse, search for **BaseStudio**, install it and enable it.
 
-Install **BaseStudio** through Settings → Community plugins, then enable it. For manual installation, download `main.js`, `manifest.json` and `styles.css` from the same release into `<vault>/.obsidian/plugins/basestudio/`, then enable BaseStudio. When updating, disable the plugin first and retain `data.json` and any recovery files.
+To install it by hand, download `main.js`, `manifest.json` and `styles.css` from the same release into `<vault>/.obsidian/plugins/basestudio/`, then enable BaseStudio. To update it by hand, disable the plugin first, and keep `data.json` and any recovery files.
+
+You don't need the desktop app to edit. The plugin opens `.base` and `.basestudio` files, creates databases and to-do lists, imports files and adds tables. Use **Search commands** to create, import or add a table. You do need the desktop app to export a database, save a copy of it, or rename, duplicate or delete a table. The [plugin guide](https://basestudio.dev/docs/start/obsidian-plugin/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_obsidian_plugin) lists what works in Obsidian.
+
+## Where your data is
+
+- **A `.base` file** shows Markdown notes from your vault, and each note is a record. BaseStudio saves its settings for the Base in this file. You can read the notes without BaseStudio.
+- **A `.basestudio` file** is a database. It holds its tables, records, history, trash and attachments. You can read its records in BaseStudio or with its command line or MCP server, or export them to Markdown.
+- **`.bschanges` files** hold edits that BaseStudio has not added to the database yet. Keep them beside their database. If you use Obsidian Sync, turn on **Sync all other types** on every device.
+
+BaseStudio is in beta. Back up your vault before you use it on important records. If you open a file from an older version, BaseStudio offers to convert a copy and keeps the original.
 
 ## Using BaseStudio
 
-Open a `.base` or `.basestudio` file from Obsidian's file explorer. Use view tabs and the toolbar to configure columns, filters, sorting and grouping. Edit cells or open a record to edit its Markdown body. Autosave, undo and draft recovery help retain edits; conflicts are reported rather than overwriting newer changes from another editor.
+**Open a file.** Select a `.base` or `.basestudio` file in Obsidian's file explorer. The first time, BaseStudio asks whether it should open your `.base` files. Until you say yes, they open in Obsidian's own Bases plugin.
 
-Choose BaseStudio's theme, interface size and where records open in Obsidian's Settings → BaseStudio, or in BaseStudio's toolbar menu → Settings. Assign shortcuts in Obsidian's Hotkeys settings. Use **Open in Obsidian Bases** when you want Obsidian's original view. When BaseStudio opens `.base` files, the empty file that Obsidian's own **New base** command makes opens as a new Base, and BaseStudio writes it only with your first edit.
+If you say yes, BaseStudio also draws the `.base` files embedded in your notes (`![[Projects.base]]`). A file you make with Obsidian's **New base** command opens in BaseStudio too, and BaseStudio writes to it only when you make your first edit. You can change your answer at any time with **Open .base files in BaseStudio** in the plugin's settings. To see one Base in Obsidian's own view, use **Open in Obsidian Bases**. `.basestudio` files always open in BaseStudio.
 
-Wiki image embeds support relative paths and names containing spaces. To show table thumbnails, set the relevant column type to **Image**. Note bodies keep one formatted Markdown editor; **Markdown source** explicitly switches to raw markup.
+**Edit.** Edit a cell, or open a record to edit its note. Use the toolbar to choose columns, filter, sort and group. BaseStudio saves as you work, and you can undo. If the same record was changed somewhere else, BaseStudio tells you and does not overwrite the newer change.
 
-BaseStudio adds configuration to `.base` files while keeping Markdown records readable outside the plugin. Database records can be read through BaseStudio, its command line or MCP server, or exported to Markdown. Make a vault backup before trying the beta on important records.
+**Write notes.** The note editor shows your Markdown formatted. Select **Markdown source** to see the raw text.
 
-Keep `.bschanges` files beside their database: they can hold edits not yet folded into it. For Obsidian Sync, enable **Sync all other types** on every device. Unsupported older file formats require the development `basestudio-upgrade` tool; opening them does not convert them.
+**Show images.** To show pictures in a table, set the column's type to **Image**. Embedded images can use relative paths and names with spaces.
 
-When you first enable BaseStudio, it asks whether to open `.base` files in BaseStudio. Until you choose BaseStudio, `.base` files open in Obsidian's Bases core plugin. When you choose it, BaseStudio opens `.base` files in BaseStudio tabs and draws `.base` files embedded in notes (`![[Projects.base]]`) with its own embedded view. Change this at any time with **Open .base files in BaseStudio** in BaseStudio's plugin settings. **Open in Obsidian Bases** opens one Base in Obsidian's own view while BaseStudio opens the others. `.basestudio` databases always open in BaseStudio.
+**Change settings.** Choose the theme, the interface size and where records open in Obsidian's Settings → BaseStudio, or in BaseStudio's toolbar menu → Settings. Each vault keeps its own Light, System or Dark theme, separate from Obsidian's. Set shortcuts in Obsidian's Hotkeys settings.
 
 ## Privacy and file access
 
@@ -55,17 +67,15 @@ The plugin writes and reads these files and stores outside your records:
 
 ## Source and licensing
 
-The source repository is private. The public repository contains the built distribution and user documentation. The Obsidian Community directory's GitHub App has read access to the private source for scanning and build verification.
+The source code is private. This repository has the built plugin and its documentation. Obsidian's GitHub App can read the private source, to scan it and to check the build.
 
 BaseStudio is proprietary software; its license is in [LICENSE](LICENSE). Third-party components retain their own licenses, including React, CodeMirror language packages, Radix UI, Floating UI, dnd-kit, TanStack Router, Motion, Lucide, markdown-it, YAML and Zod. Complete bundled dependency notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
-Production bundles use standard identifier, syntax and whitespace minification and dead-code elimination. Source maps and original source files are not distributed. Downloadable JavaScript is inspectable; minification is not encryption.
-
-Internal JavaScript private members are also compressed. Public integrations and saved-file formats keep their existing names and behavior.
+The plugin's code is minified: names are shortened, including those of private members, and spaces and unused code are removed. The release has no source maps or original source files. The code is not encrypted, so you can read the JavaScript you download.
 
 ## Support
 
-Write to support@basestudio.dev, with your Obsidian version and a minimal example. Avoid attaching private vault contents. See [Get help](https://basestudio.dev/docs/reference/support/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_support).
+Write to support@basestudio.dev. Tell us your Obsidian version and send a small example that shows the problem. Don't send private notes. See [Get help](https://basestudio.dev/docs/reference/support/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=basestudio_readme_support).
 
 ## Screenshots
 
